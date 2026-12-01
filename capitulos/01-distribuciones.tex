@@ -14,10 +14,10 @@ El objetivo de este capítulo es introducir las herramientas matemáticas necesa
 \[\rho(x,t)\qquad\tilde\rho(p,t)\]
 
 Estas distribuciones permiten describir sistemas de muchas partículas mediante funciones de densidad, facilitando el estudio de sus propiedades globales y de su evolución temporal. En particular, se establecerán las relaciones entre las distribuciones espaciales y las de momentos, sentando las bases para desarrollar más adelante una formulación de la mecánica en términos de distribuciones.
-
+\\\\
 Desde el punto de vista de las distribuciones, la posición exacta de cada partícula no es realmente relevante. Lo que realmente importa son las características estadísticas de la distribución, ya sea su valor medio, su dispersión, sus máximos, etcétera.
-
-
+\\\\
+El objetivo de este capítulo es explorar cómo evoluciona una distribución cualquiera a lo largo de una estructura de potencial genérica.
 
 \newpage\section{Posiciones y momentos}
 
@@ -30,61 +30,66 @@ Una distribución de partículas es una función $\rho(x,t)$ que cuantifica la c
 
 Pongamos que tenemos un sistema de $N$ partículas, donde cada una se encuentra en una posición $x_i$ que depende del tiempo. El número de partículas que se encuentran en el intervalo $[x,x+\Delta x]$ se puede calcular mediante deltas de Dirac, pues la integral de cada una da 1 si $x_i\in[x,x+\Delta x]$ y 0 si no. Su suma otorga el número de partículas, que denotaremos como $N([x,x+\Delta x])$. Formalmente, esta $N([x,x+\Delta x])$ es una medida sobre $\R$, pues asigna un valor real positivo a cada intervalo.
 
-\[N([x,x+\Delta x])=\sum_i\int_{x}^{x+\Delta x}\delta(x-x_i)\;dx\]
+\[N([x,x+\Delta x])=\sum_i\int_{x}^{x+\Delta x}\delta(x-x_i(t))\;dx\]
 
 Se define el valor real $N$ como $N:=N(\R)$, es decir, $N$ es el número total de partículas. No hay que confundir la medida $N([x,x+\Delta x])$ con el valor $N$, están relacionados pero no son lo mismo.
 \\\\
 La densidad numérica es el número de partículas que hay en un cierto lugar dividido entre la longitud de dicho lugar. La longitud del intervalo $[x,x+\Delta x]$ es $\Delta x$. Denotamos esta densidad numérica como $n([x,x+\Delta x])$, y de nuevo es una medida sobre $\R$.
 
-\[n([x,x+\Delta x])=\frac1{\Delta x}\sum_i\int_{x}^{x+\Delta x}\delta(x-x_i) \;dx\]
+\[n([x,x+\Delta x])=\frac1{\Delta x}\sum_i\int_{x}^{x+\Delta x}\delta(x-x_i(t)) \;dx\]
 
 Para conseguir algo que parezca una densidad hace falta que el intervalo $\Delta x$ sea infinitesimal. Además, para que cumpla la condición de normalización es necesario dividir entre $N$, el número de partículas. Denominemos $f$ a esta densidad.
 
-\[f(x,t)=\frac1N\lim_{\Delta x\to0}\frac1{\Delta x}\sum_i\int_{x}^{x+\Delta x}\delta(x-x_i) \;dx\]
+\[f(x,t)=\frac1N\lim_{\Delta x\to0}\frac1{\Delta x}\sum_i\int_{x}^{x+\Delta x}\delta(x-x_i(t)) \;dx\]
 
 Por la propia definición de derivada como límite y el teorema fundamental del cálculo, la integral se va dejando una expresión muy simple. 
 
 \begin{equation}
-    f(x,t)=\frac1N\sum_i\delta(x-x_i)
+    f(x,t)=\frac1N\sum_i\delta(x-x_i(t))
     \label{eq:densidad_N_finito}
 \end{equation}
 
 Esta es una función de densidad completamente válida, aun así, es mucho más interesante ver qué pasa en el límite de $N\to\infty$ partículas, pues es donde empiezan los comportamientos interesantes. Definimos la densidad $\rho(x,t)$ como este límite. Esta densidad $\rho(x,t)$ será la que se use a lo largo de todo este capítulo.
 
-\[\rho(x,t)=\lim_{N\to\infty}\frac1N\sum_{i=1}^N\delta(x-x_i)\]
+\[\rho(x,t)=\lim_{N\to\infty}\frac1N\sum_{i=1}^N\delta(x-x_i(t))\]
 
-Al hacer el límite hay que recordar que el sumatorio también depende de $N$, por lo que no puede sacarse fuera de este. Para realizar el límite es mucho más inteligente definir un parámetro $s:=i/N$, cuyo dominio, a diferencia de $i\in[1,\infty)$ es $(0,1]$. La razón por la que usar $s$ es útil es porque es un parámetro continuo, y permite escribir el sumatorio como una sencilla integral entre 0 y 1. Como el sumatorio tiene implícito un $\Delta i=1$, al juntarlo con la $N$ se obtiene el diferencial $ds\equiv\Delta i/N$. Ahora la $x_i$ pasa a ser una función de $s$. Es importante no confundir la $x$, referente a la $\rho(x,t)$, con la $x(s)$, que es la posición individual de cada partícula. El parámetro $s$ etiqueta a cada partícula.
+Al hacer el límite hay que recordar que el sumatorio también depende de $N$, por lo que no puede sacarse fuera de este. Para realizar el límite es mucho más inteligente definir un parámetro $s:=i/N$, cuyo dominio, a diferencia de $i\in[1,\infty)$ es $(0,1]$. La razón por la que usar $s$ es útil es porque es un parámetro continuo, y permite escribir el sumatorio como una sencilla integral entre 0 y 1. Como el sumatorio tiene implícito un $\Delta i=1$, al juntarlo con la $N$ se obtiene el diferencial $ds\equiv\Delta i/N$. Ahora la $x_i(t)$ pasa a ser una función de $s$. Es importante no confundir la $x$, referente a la $\rho(x,t)$, con la $x(s,t)$, que es la posición individual de cada partícula. El parámetro $s$ etiqueta a cada partícula.
 
-\[\rho(x,t)=\int_0^1\delta(x-x(s))\;ds\]
+\[\rho(x,t)=\int_0^1\delta(x-x(s,t))\;ds\]
 
-Es incómodo tener el diferencial $ds$ en la integral cuando la delta está en función de $x(s)$. Usando las propiedades de la delta de Dirac se puede pasar a escribir:
+Es incómodo tener el diferencial $ds$ en la integral cuando la delta está en función de $x(s,t)$. Usando las propiedades de la delta de Dirac se puede pasar a escribir:
 
-\[\rho(x,t)=\int_0^1\left|\frac{\partial s}{\partial x(s)}\right|\delta(x-x(s))\;dx(s)\]
+\[\rho(x,t)=\int_0^1\left|\frac{\partial s}{\partial x(s,t)}\right|\delta(x-x(s,t))\;dx(s,t)\]
 
 E integrando directamente se encuentra la forma de la densidad. Denominamos a esta función la \textit{densidad continua de posiciones}, aunque a veces también puede encontrarse como \textit{densidad macroscópica}.
 
 \begin{definicion}{Densidad continua de posiciones}{densidad-posiciones}
 Sea un conjunto de partículas etiquetadas por un parámetro $s$ y sean $x(s)$ sus posiciones, la densidad asociada a esta distribución se calcula como:
 
-\[\rho(x,t)=\frac1{\left|\frac{\partial x(s)}{\partial s}\right|}\]
+\[\rho(x,t)=\frac1{\left|\frac{\partial x(s,t)}{\partial s}\right|}\]
 \end{definicion}
 
- En la mecánica hamiltoniana, un sistema se describe tanto por su posición como por su momento. Por tanto, al igual que se ha definido una densidad de posiciones, también puede definirse una de momentos. Como el procedimiento es análogo, la solución será muy parecida a la de posiciones. Para distinguir la distribución de posiciones de la de momentos, se denota a esta última como $\tilde\rho(p,t)$.
+Esta definición tiene una interpretación física. Cuanto más juntas están las partículas, menor es la derivada $\partial x(s,t)/\partial s$ y, en consencuencia, mayor es la densidad, pues la densidad crece con el inverso de esta derivada. Lo opuesto ocurre cuando las partículas están más separadas.
+\\\\
+En la mecánica hamiltoniana, un sistema se describe tanto por su posición como por su momento. Por tanto, al igual que se ha definido una densidad de posiciones, también puede definirse una de momentos. Como el procedimiento es análogo, la solución será muy parecida a la de posiciones. Para distinguir la distribución de posiciones de la de momentos, se denota a esta última como $\tilde\rho(p,t)$.
 
  \begin{definicion}{Densidad continua de momentos}{densidad-momentos}
 Sea un conjunto de partículas etiquetadas por un parámetro $s$ y sean $p(s)$ sus momentos, la densidad asociada a esta distribución se calcula como:
 
-\[\tilde\rho(p,t)=\frac1{\left|\frac{\partial p(s)}{\partial s}\right|}\] 
+\[\tilde\rho(p,t)=\frac1{\left|\frac{\partial p(s,t)}{\partial s}\right|}\] 
 \end{definicion}
 
-El cambio de variable entre una distribución y la otra sale directamente de aplicar la regla de la cadena.
+El cambio de variable entre una distribución y la otra sale de aplicar la regla de la cadena. Esta expresión funciona bajo ciertas condiciones de inyectividad, por lo que a veces puede dar resultados erróneos.
 
-\[\rho(x,t)=\left|\frac{\partial p}{\partial x}\right|\tilde\rho(p,t)\]
+\begin{equation}
+    \rho(x,t)=\left|\frac{\partial p}{\partial x}\right|\tilde\rho(p,t)
+    \label{eq:cambio_posiciones_momentos}
+\end{equation}
 
-Esto indica que las distribuciones de posiciones y momentos están estrechamente relacionadas entre sí. Si se conoce una de ellas (además de la relación entre $x$ y $p$), puede calcularse la otra y viceversa. 
+Ambas distribuciones están estrechamente relacionadas entre sí. Si se conoce una de ellas (además de la relación entre $x$ y $p$), puede calcularse la otra y viceversa bajo las suposiciones establecidas.
 
 \newpage
-\begin{ejemplo}{Densidad de posiciones}{ej-densidad-posiciones}
+\begin{ejemplo}{Densidad de posiciones}{densidad-posiciones}
 Se tiene un conjunto de partículas separadas uniformemente, de las cuales además su posición varía con el tiempo. La posición en función del parámetro $s$ y el tiempo $t$ viene dada por la siguiente función.
 
 \[x(s,t)=Ls(1+\alpha t), \qquad \alpha>0\]
@@ -201,19 +206,261 @@ Como $v(s,t)$ depende de $s$, quiere decir que no todas las partículas se mueve
 
 \end{ejemplo}
 
+\newpage
+\begin{ejemplo}{Densidad de momentos}{densidad-momentos}
+Se tiene el mismo conjunto de partículas que en el ejemplo \ref{ej:densidad-posiciones}, en el cual todas las partículas tienen una misma masa $m$. Su momento lineal, obviando la mecánica hamiltoniana, tiene la siguiente forma.
 
-\begin{ejemplo}{Densidad de momentos}{ej-densidad-momentos}
+\[p(s,t)=m\frac{\partial x(s,t)}{\partial t}=m\alpha Ls\]
+
+Para realizar el cambio de variable entre las distribuciones es necesario expresar $p$ en función de $x$.
+
+\[
+\begin{cases}
+    x=Ls(1+\alpha t)\\
+    p=m\alpha Ls
+\end{cases}
+\quad\Rightarrow\quad
+p=\frac{m\alpha}{1+\alpha t}x
+\quad\Rightarrow\quad
+\frac{\partial p}{\partial x}=\frac{m\alpha}{1+\alpha t}
+\]
+
+Despejando en la ecuación \ref{eq:cambio_posiciones_momentos} se obtiene:
+
+\[\tilde\rho(p,t)=\frac1{\left|\frac{\partial p}{\partial x}\right|}\rho(x,t)\]
+
+En consecuencia, la distribución de momentos es la siguiente.
+
+\[\tilde\rho(p,t)=
+\begin{cases}
+    \frac{1}{m\alpha L} & \text{si } 0<p\leq m\alpha L \\
+    0 & \text{si no} 
+\end{cases}
+\]
+
+Cuando las funciones sean un poco más extrañas, es mejor usar directamente la definición \ref{def:densidad-momentos}, con la cual en este caso sale lo mismo.
+
+\end{ejemplo}
+
+
+
+\begin{ejemplo}{Densidad cuadrática}{densidad-cuadratica}
 ---
 \end{ejemplo}
 
 
+
+
+
+
+
+
 \newpage\section{Flujo y continuidad}
-\newpage\section{Parámetros estadísticos}
+Se ha visto que las distribuciones pueden evolucionar en el tiempo, por lo que puede ser interesante ver cómo es su evolución temporal. Para calcular cómo evoluciona una distribución, se toma su derivada. Conviene distinguir dos derivadas temporales. Si se deriva a $s$ fijo, se sigue a una partícula concreta; si se deriva a $x$ fijo, se observa un punto del espacio. Escribiendo $\hat\rho(s,t)=\rho(x(s,t),t)$:
+
+\[\frac{\partial\hat\rho}{\partial t}=-\rho^2\frac{\partial v}{\partial s}=-\rho\frac{\partial v}{\partial x}\]
+
+Por la regla de la cadena, $\frac{\partial\hat\rho}{\partial t}=\frac{\partial\rho}{\partial t}+v\frac{\partial\rho}{\partial x}$.
+
+\[
+    \frac{\partial\rho}{\partial t}+\frac{\partial}{\partial x}(\rho v)=0
+\]
+
+El término $\rho v$ lo bautizamos como $j_x$, la \textit{corriente de densidad}. El resultado es una ecuación de continuidad, lo que indica que la densidad ni se crea ni se destruye.
+
+\begin{equation}
+    \frac{\partial\rho}{\partial t}+\frac{\partial j_x}{\partial x}=0
+    \label{eq:continuidad_posiciones}
+\end{equation}
+
+De forma análoga, podemos definir una especie de ``velocidad'' en el espacio de momentos $\tilde v$ y una densidad $j_p:=\tilde\rho\tilde v$, obteniendo así una ecuación de continuidad en los momentos. Esta $\tilde v$ tiene unidades de fuerza, no es una velocidad física, es un arreglo matemático.
+
+\begin{equation}
+    \frac{\partial\tilde\rho}{\partial t}+\frac{\partial j_p}{\partial x}=0
+    \label{eq:continuidad_momentos}
+\end{equation}
+
+
+\begin{ejemplo}{Corrientes de posición y momento}{corrientes}
+---
+\end{ejemplo}
+
+
+
 \newpage\section{Espacio de fases}
+
+\subsection{Densidad conjunta}
+Las distribuciones $\rho(x,t)$ y $\tilde\rho(p,t)$ describen por separado
+dónde están las partículas y qué momento tienen, pero no recogen la
+correlación entre ambas. Para conservar esa información se define la
+\textit{densidad conjunta en el espacio de fases}.
+
+\begin{definicion}{Densidad conjunta en el espacio de fases}{densidad-conjunta}
+    Esta densidad es una función sobre el espacio de fases $\mathbb R^2$, se define como:
+    \[f(x,p,t)=\int_0^1\delta\big(x-x(s,t)\big)\,\delta\big(p-p(s,t)\big)\;ds,
+    \]
+    donde la normalización impone que:
+    \[\iint_{\mathbb R^2}f(x,p,t)\;dxdp=1\]
+\end{definicion}
+
+Ahora $\rho$ y $\tilde\rho$ son distribuciones marginales, y la normalización de ambas se obtiene directamente de la normalización de $f$.
+
+\[\rho(x,t)=\int_\mathbb R f(x,p,t)\;dp
+\qquad
+\tilde\rho(p,t)=\int_\mathbb R f(x,p,t)\;dx\]
+
+La distribución conjunta permite conocer la correlación entre las posiciones y los momentos, que era algo que $\rho$ y $\tilde\rho$ no podían abarcar. Además, ya no importan las condiciones de inyectividad que aparecían antes, al ser una distribución sobre el espacio de fases evita estos problemas.
+\\\\
+Según el formalismo hamiltoniano, la evolución de los sistemas mecánicos viene regida por las ecuaciones de Hamilton, que relacionan posición y momento.
+\[\begin{cases}
+    \dot x=\dfrac{\partial H}{\partial p}
+    \\
+    \dot p=-\dfrac{\partial H}{\partial x}
+\end{cases}\]
+
+Es bastante natural agrupar la posición y el momento en una sola variable $z=(x,p)$, donde lógicamente $z\in\mathbb R^2$. Las ecuaciones de Hamilton pueden reducirse a una sola si se define un operador de evolución $X_H$ tal que $X_H=(\partial_pH,-\partial_xH)$. así la distribución pasa de ser $f(x,p,t)$ a ser $f(z,t)$.
+
+\[\dot z=X_H(z)\]
+
+Sea $f_0(z):=f(z,0)$ la distribución inicial y sea $\Phi_t:\R^2\to\R^2$ el flujo hamiltoniano definido para satisfacer $\Phi_t(z_0)=z(t)$, entonces la regla general de evolución de la densidad conjunta será:
+
+\[f(z,t)=\Phi_{-t}f_0(z)\]
+
+Explícitamente, no es otra cosa que decir que $f_0(x_0,p_0)$ evoluciona a $f_0(x(t),p(t))$.
+
+
+\begin{ejemplo}{Campana de gauss}{campana-gauss}
+
+    Sea un sistema de partículas libres con la siguiente función de distribución en el instante $t_0$:
+
+    \[f_0(x,p)=\frac1{\sqrt{2\pi}\sigma}\e^{-\frac{p^2}{2\sigma^2}}\delta(x-x_0)\]
+
+    Las partículas libres evolucionan de acuerdo a $x=pt/m+x_0$ y $p\equiv \mathrm{cte}$. Despejando tenemos $x_0=x-pt/m$ y $p_0=p$, por lo que la evolución es $x\to x-pt/m$ y $p\to p=p_0$. Por tanto:
+
+    \[f(x,p,t)=\frac1{\sqrt{2\pi}\sigma}\e^{-\frac{p^2_0}{2\sigma^2}}\delta\left(x-\frac {p_0}mt-x_0\right)\]
+
+    Se observa que la campana se ensanchando según avanza el tiempo. Aun así, calculemos la marginal de posiciones.
+
+    \[\rho(x,t)=\int_\R\frac1{\sqrt{2\pi}\sigma}\e^{-\frac{p^2_0}{2\sigma^2}}\delta\left(x-\frac {p_0}mt-x_0\right)\;dp\]
+
+    La delta de Dirac actúa obteniendo lo siguiente.
+
+    \[\rho(x,t)=\frac m{\sqrt{2\pi}\sigma t}\e^{-\frac{m^2(x-x_0)^2}{2\sigma^2t^2}}\]
+
+    La desviación típica de esta nueva campana es $\sigma'=\sigma t/m$, por lo que va aumentando con el tiempo, lo que ensancha la distribución. Se observa también que la media se mantiene estable, pues el momento es una distribución centrada en cero, no hay ninguna razón para que el promedio se desplace. En el límite $t\to0$ la distribución es una delta de Dirac, lo que cuadra con la interpretación.
+
+    
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth,
+    height=7cm,
+    xmin=-3.5, xmax=3.5,
+    ymin=0, ymax=0.85,
+    axis lines=left,
+    xlabel={$x-x_0$},
+    ylabel={$\rho(x,t)$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=north west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south east
+    },
+    xtick={-3,-2,-1,0,1,2,3},
+    ytick={0,0.2,0.4,0.6,0.8},
+    tick label style={font=\small},
+    label style={font=\small},
+    legend style={
+        at={(0.97,0.97)},
+        anchor=north east,
+        font=\small,
+        draw=none,
+        fill=white,
+        fill opacity=0.9,
+        text opacity=1
+    },
+    clip=false,
+    domain=-3.5:3.5,
+    samples=200
+]
+
+% Distribución inicial
+\addplot[
+    maincolor,
+    very thick
+]
+{0.79788456*exp(-x^2/(2*0.5^2))/0.5};
+\addlegendentry{$t=0.5\,m/\sigma$}
+
+% Segundo instante
+\addplot[
+    darkcolor,
+    very thick
+]
+{0.39894228*exp(-x^2/(2*1^2))};
+\addlegendentry{$t=m/\sigma$}
+
+% Tercer instante
+\addplot[
+    graycolor,
+    very thick
+]
+{0.26596152*exp(-x^2/(2*1.5^2))};
+\addlegendentry{$t=1.5\,m/\sigma$}
+
+% Posición media
+\addplot[
+    black,
+    densely dashed,
+    thin
+]
+coordinates {(0,0) (0,0.8)};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+    
+\end{ejemplo}
+
+
+
+\subsection{Partículas sometidas a un potencial}
+Supongamos un hamiltoniano bastante sencillo, el de partículas sometidas a un potencial $V(x)$. 
+
+\[H(x,p)=\frac{p^2}{2m}+V(x)\]
+
+El operador de evolución es $X_H=(p/m, -\partial_xV(x))$. La ecuación $\dot z=X_H(z)$ pasa a ser:
+
+\[\begin{pmatrix}\dot x\\\dot p\end{pmatrix}=
+\begin{pmatrix}p/m\\-\partial_xV(x)\end{pmatrix}\]
+
+Sustituyendo entre las ecuaciones, obtenemos una ecuación diferencial de segundo orden para $x$. No es nada más que la segunda ley de Newton expresada de una forma un poco extraña, pero nos será útil más adelante para aplicarla a distribuciones y ver cómo se comportan.
+
+\begin{resultado}
+    \[\ddot x=-\frac1m\partial_xV(x)\]
+\end{resultado}
+
+Esta ecuación dice cómo evoluciona una coordenada $x$ a lo largo del tiempo. Se observa que la evolución está determinada únicamente por la forma del potencial. 
+
+\begin{ejemplo}{Potencial proporcional a la posición}{potencial-alphax}
+
+    Planteemos un sistema cuyo potencial es directamente proporcional a la posición: $V(x)=\alpha x$, la segunda ley de Newton con este potencial es sencilla.
+
+    \[\ddot x=-\frac\alpha m\]
+
+    Resolviendo:
+
+    \[x(t)=-\frac\alpha mt^2+\dot x_0+x_0\]
+
+\textbf{    ESCRIBIR EJEMPLO GAUSSIANA}
+    
+\end{ejemplo}
+
+
+
+\newpage\section{Parámetros estadísticos}
 \newpage\section{Sistemas dispersivos}
 \newpage\section{Sistemas ligados}
-
-
-
-
-
