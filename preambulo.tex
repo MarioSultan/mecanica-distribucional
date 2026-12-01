@@ -262,11 +262,19 @@
 
 % Resultado importante (fondo de color)
 \newtcolorbox{resultado}[1][]{
-    enhanced, breakable,
-    colback=maincolor, colframe=maincolor, coltext=white,
-    boxrule=0pt, arc=2pt,
-    left=10pt, right=10pt, top=9pt, bottom=9pt,
-    before skip=12pt, after skip=12pt,
+    enhanced,
+    breakable,
+    colback=maincolor!6,
+    colframe=maincolor!45,
+    coltext=black,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=10pt,
+    right=10pt,
+    top=9pt,
+    bottom=9pt,
+    before skip=12pt,
+    after skip=12pt,
     #1
 }
 
