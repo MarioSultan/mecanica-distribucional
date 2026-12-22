@@ -96,7 +96,7 @@ Se tiene un conjunto de partículas separadas uniformemente, de las cuales adem�
 
 La distribución de posiciones de aplicar la definición \ref{def:densidad-posiciones}.
 
-\[\rho(x,t)=\frac{1}{\left|\frac{\partial}{\partial s}\left[Ls(1+\alpha)t\right]\right|}=\frac{1}{L(1+\alpha t)}\]
+\[\rho(x,t)=\frac{1}{\left|\frac{\partial}{\partial s}\left[Ls(1+\alpha t)\right]\right|}=\frac{1}{L(1+\alpha t)}\]
 
 Hay que recordar que $s$ pertenece al intervalo $(0,1]$, por lo que la distribución toma el valor calculado en ese intervalo y se anula fuera. Si $s\in(0,1]$, es fácil ver que $0<x\leq L(1+\alpha t)$.
 
@@ -453,7 +453,7 @@ Esta ecuación dice cómo evoluciona una coordenada $x$ a lo largo del tiempo. S
 
     Resolviendo:
 
-    \[x(t)=-\frac\alpha mt^2+\dot x_0+x_0\]
+    \[x(t)=-\frac\alpha mt^2+\dot x_0t+x_0\]
 
 \textbf{    ESCRIBIR EJEMPLO GAUSSIANA}
     
@@ -461,6 +461,46 @@ Esta ecuación dice cómo evoluciona una coordenada $x$ a lo largo del tiempo. S
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 \newpage\section{Parámetros estadísticos}
+
+A partir de la densidad conjunta $f(x,p,t)$, el valor esperado de un observable $A(x,p)$ se calcula como:
+\[
+\avg{A}(t) = \iint_{\R^2} A(x,p)\,f(x,p,t)\,dxdp
+\]
+
+Los casos más interesantes se dan cuando estos observables son la posición y el momento. Por ejemplo con la posición, aplicando el teorema de Fubini se puede ver que, efectivamente, esta fórmula da el promedio de la posición. Lo mismo ocurre con el momento.
+
+\[
+\avg{x}(t) = \iint_{\R^2} x\,f(x,p,t)\,dxdp =
+\int_\R x \left(\int_\R f(x,p,t)\,dp\right)dx = \int_\R x \rho(x,t)\,dx
+\]
+
+\[
+\avg{p}(t) = \iint_{\R^2} p\,f(x,p,t)\,dxdp =
+\int_\R p \left(\int_\R f(x,p,t)\,dx\right)dp = \int_\R p \tilde\rho(p,t)\,dp
+\]
+
+
+
+
+
+
+
+
+
+
+
+
 \newpage\section{Sistemas dispersivos}
 \newpage\section{Sistemas ligados}
